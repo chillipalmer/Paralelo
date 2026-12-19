@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paralelo</title>
+<meta name="description" content="Read EPUBs in the original language and tap any sentence for the English.">
+<meta name="theme-color" content="#0b3d73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#1b1d21,#e9e6df);--mut:light-dark(#5d636b,#9aa1aa);--line:light-dark(#e3e5e8,#2a2f35);--pan:light-dark(#f2f5f9,#1a1f25);--blue:light-dark(#0d4c8f,#7fb1ff);--deep:light-dark(#0b3d73,#0c2440);--sun:#f2b705;--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,label.btn{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--pan);color:var(--ink)}
+button:focus-visible,label.btn:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.pri{background:var(--blue);color:light-dark(#fff,#0b1626);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+.hero{background:var(--deep);color:#fff;padding:48px 20px 40px}
+.hero .in{max-width:1040px;margin:auto;display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.brand{font:700 20px Figtree,sans-serif;color:var(--sun);margin:0 0 18px}
+.hero h1{font:700 clamp(34px,6vw,52px)/1.05 Figtree,sans-serif;margin:0 0 14px}
+.hero p{margin:0 0 24px;color:#cfe0f5;max-width:34em;font-size:17px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero label.btn{background:var(--sun);color:#1b1d21;font-weight:700;display:inline-flex;align-items:center;padding:0 22px;font-size:17px}
+.hero label.btn input{position:absolute;opacity:0;width:1px;height:1px}
+#resume{background:#ffffff1f;color:#fff}
+.demo{background:#fff;color:#1b1d21;border-radius:16px;padding:22px;box-shadow:0 20px 50px #0006}
+.demo .txt{font:19px/1.6 Literata,Georgia,serif;margin:0 0 16px;color:#1b1d21}
+.demo mark{background:#f2b70580;border-radius:3px;padding:0 2px}
+.demo .card{border-top:1px solid #e3e5e8;padding-top:14px}
+.demo .w{font:600 22px Literata,serif}.demo .l{color:#5d636b;font-size:14px}.demo .m{font-size:17px;margin-top:6px}
+.demo small{display:block;color:#5d636b;margin-top:12px;font-size:13px}
+.how{max-width:1040px;margin:auto;padding:32px 20px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.how b{display:block;color:var(--blue);font-size:17px;margin-bottom:4px}
+.how p{margin:0;color:var(--mut)}
+#err{color:#c2410c;margin-top:14px}
+</style>
+<section id="start">
+ <div class="hero"><div class="in">
+  <div>
+   <div class="brand">Paralelo</div>
+   <h1>Read it in the original. Tap a sentence for the English.</h1>
+   <p>Open an EPUB in Portuguese, Spanish, French, German, Italian, Russian, Arabic, Persian, Urdu or Hindi and read it here. Tap anywhere in a sentence to see it in English. Add the book's English edition and the published translation of that sentence appears instantly, free and offline. The book stays on your device.</p>
+   <div class="acts">
+    <label class="btn">Open an EPUB<input type="file" id="file" accept=".epub,application/epub+zip"></label>
+    <button id="resume" hidden>Continue reading</button>
+   </div>
+   <div id="err" role="alert"></div>
+  </div>
+  <div class="demo" aria-hidden="true">
+   <p class="txt"><mark>Uma tempestade de primavera desenha uma moldura lúgubre em torno da chácara do coronel.</mark> Venta.</p>
+   <div class="card"><div class="l">Translation</div><div class="m">A spring storm draws a gloomy frame around the colonel's estate.</div></div>
+   <small>Example of a tap</small>
+  </div>
+ </div></div>
+ <div class="how">
+  <div><b>Tap a sentence</b><p>Tap any word and the whole sentence around it is picked out, with its English underneath.</p></div>
+  <div><b>Add the English edition</b><p>Load the English EPUB from Contents. The page lines up the two books sentence by sentence, so each tap shows the published translation.</p></div>
+  <div><b>No English edition?</b><p>Translate on this device where the browser supports it, or open the sentence in Google Translate.</p></div>
+  <div><b>Select a phrase</b><p>Press and drag over several words, then tap “Translate selection”.</p></div>
+  <div><b>Everything goes in History</b><p>Every sentence you tap is kept with its English, so you can go back over them or copy them out.</p></div>
+ </div>
+</section>
+
+<style>
+#reader header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;gap:6px;align-items:center;padding:6px 8px}
+#reader header button{background:transparent;color:#fff;padding:0 10px}
+#reader header button:hover{background:#ffffff1a}
+#where{flex:1;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+#book{max-width:40em;margin:0 auto;padding:28px 20px 24px;font:var(--fs)/1.65 Literata,'Noto Naskh Arabic','Noto Serif Devanagari',Georgia,serif;-webkit-tap-highlight-color:transparent}
+#book:lang(ur),#s-src:lang(ur){font-family:'Noto Nastaliq Urdu',serif;line-height:2.4}
+#book[dir=rtl] p{text-indent:0}
+#book p{margin:0 0 .45em;text-indent:1.4em;text-align:start}
+#book h1{font:700 1.5em/1.2 Figtree,sans-serif;margin:1.2em 0 1em;text-align:center}
+#book h2,#book h3{font:600 1.2em/1.3 Figtree,sans-serif;margin:1.8em 0 .8em;text-align:center}
+#book .b-poem{font:italic 400 1.1em Literata,serif}
+#book .b-verse{margin:.8em 8%}#book .b-verse p{text-indent:0;margin:0 0 .7em}
+#book .b-orig{color:var(--mut);font-size:.85em;font-style:italic}
+#book .b-attr{text-align:end;text-indent:0;font-variant:small-caps;margin:.5em 8% 2em 0}
+#book .b-ded{text-align:center;font-style:italic;text-indent:0}
+#book .b-note,#book .b-cap{font-size:.85em;color:var(--mut);text-indent:0}
+#book .b-cap{text-align:center;font-style:italic}
+#book .b-fig{text-align:center;margin:1.5em 0}
+#book img{max-width:100%;height:auto;max-height:85vh;border-radius:4px}
+#book .b-idx p{text-indent:-1.5em;margin-left:1.5em;font-size:.9em}
+#book a{color:var(--blue)}
+#book ::selection{background:color-mix(in srgb,var(--sun) 50%,transparent)}
+::highlight(w){background-color:color-mix(in srgb,#f2b705 60%,transparent)}
+::highlight(s){background-color:color-mix(in srgb,#3b82f6 16%,transparent)}
+.chnav{display:flex;gap:10px;justify-content:space-between;max-width:40em;margin:0 auto 60vh;padding:0 20px}
+.chnav button{flex:1}
+</style>
+<section id="reader" hidden>
+ <header>
+  <button id="b-toc" aria-label="Contents">☰</button>
+  <div id="where"></div>
+  <button id="b-small" aria-label="Smaller text">A−</button>
+  <button id="b-big" aria-label="Larger text">A+</button>
+  <button id="b-words" aria-label="History">History</button>
+ </header>
+ <article id="book" lang="pt"></article>
+ <div class="chnav"><button id="b-prev">← Previous</button><button id="b-next" class="pri">Next →</button></div>
+</section>
+
+<style>
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:3px solid var(--blue);box-shadow:0 -10px 30px #0003;max-height:58svh;overflow:auto;padding:14px 18px 22px}
+#sheet .in{max-width:40em;margin:auto}
+.top{display:flex;gap:10px;align-items:flex-start}
+.top>div{flex:1}
+#w-pos{font-size:13px;color:var(--mut);padding-top:12px}
+.wk{margin:14px 0 0;font-size:15px}.wk a{color:var(--blue)}
+#w-pos{color:var(--mut);font-size:14px;margin-top:2px}
+.sacts{display:flex;flex-wrap:wrap;gap:8px}
+#en{margin:0 0 12px;padding:10px 12px;border-inline-start:3px solid var(--blue);background:var(--pan);border-radius:0 8px 8px 0}
+#en .lab{font-size:13px;color:var(--mut);margin-bottom:2px}#en p{margin:0;font-size:18px}
+#en mark{background:color-mix(in srgb,#f2b705 45%,transparent);color:inherit;border-radius:3px}
+.enstat{flex-basis:100%;font-size:14px;color:var(--mut)}
+.lpick{flex-basis:100%;display:flex;align-items:center;gap:10px;font-weight:600}
+.lpick select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;min-height:44px;padding:0 14px;background:var(--pan);color:var(--ink);font-weight:500}
+.cred{font-size:13px;color:var(--mut);margin:16px 0 0}.cred a{color:inherit}
+#sx{font-size:22px;padding:0 12px}
+.sent{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#s-src{font:19px/1.55 Literata,'Noto Naskh Arabic','Noto Serif Devanagari',serif;margin:2px 0 12px}
+#s-src b{font-weight:600;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:3px}
+#s-out{white-space:pre-wrap;font-size:17px;margin:0 0 12px}#s-out:empty{display:none}
+#s-out .n{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.wait{color:var(--mut);font-style:italic}
+#selbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:25;background:var(--sun);color:#1b1d21;font-weight:700;box-shadow:0 6px 20px #0004;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<div id="sheet" hidden role="dialog" aria-label="Translation"><div class="in">
+ <div class="top">
+  <div id="w-pos"></div>
+  <button id="sx" aria-label="Close">×</button>
+ </div>
+ <p id="s-src" lang="pt"></p>
+ <div id="en" hidden></div>
+ <div id="s-out"></div>
+ <div class="sacts">
+  <button id="s-dev" class="pri" hidden>Translate on this device</button>
+  <a id="s-gt" class="btn" target="_blank" rel="noopener" href="https://translate.google.com/">Google Translate ↗</a>
+ </div>
+ <p class="wk"><a id="wk" target="_blank" rel="noopener" href="https://en.wiktionary.org/"></a></p>
+</div></div>
+<button id="selbtn" hidden></button>
+
+<style>
+#panel{position:fixed;inset:0;z-index:30;background:#0007;display:flex;justify-content:flex-start}
+#panel .box{background:var(--bg);width:min(420px,92vw);height:100%;overflow:auto;padding:16px}
+#panel h2{font:700 22px Figtree,sans-serif;margin:4px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#plist a{display:block;padding:10px 8px;border-radius:8px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#plist a.sub{padding-left:26px;font-size:15px;color:var(--mut)}
+#plist a.cur{background:var(--pan);font-weight:600}
+#pacts button.on{background:var(--blue);color:light-dark(#fff,#0b1626)}
+.wd{cursor:pointer}.wd .w{font:600 18px Literata,serif}
+#plist a:hover{background:var(--pan)}
+.wd{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px}
+.wd>div{flex:1}.wd b{font:600 18px Literata,serif}.wd .m{display:block}.wd .s{display:block;color:var(--mut);font-size:14px;font-family:Literata,serif}
+.wd button{min-height:36px;padding:0 10px;font-size:14px;align-self:start}
+.pacts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pacts label.btn{display:inline-flex;align-items:center}
+.pacts label.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.empty{color:var(--mut)}
+</style>
+<div id="panel" hidden><div class="box">
+ <h2><span id="ptitle"></span><button id="px" aria-label="Close">×</button></h2>
+ <div class="pacts" id="pacts"></div>
+ <div id="plist"></div>
+</div></div>
+
+<script src="jszip.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ---------- Claude (translation) ---------- */
+let sp=null;
+const getSample=()=>{if(!sp&&window.claude?.use)sp=window.claude.use('sample').catch(()=>null);return sp||Promise.resolve(null)};
+addEventListener('load',()=>setTimeout(getSample,0));
+const cache=new Map();
+const ck=(t,a,b)=>'vr:t:'+t+':'+a+'|'+b;
+function cget(k){if(cache.has(k))return cache.get(k);const v=store.get(k,null);if(v)cache.set(k,v);return v}
+function cset(k,v){cache.set(k,v);store.set(k,v)}
+function errText(e){
+ if(!e)return 'Translation is only available when this page is open in Claude (claude.ai or the Claude app).';
+ if(e.code==='rate_limited')return 'Too many lookups just now. Wait a moment and try again.';
+ if(e.code==='not_granted')return 'Translation wasn\u2019t allowed for this page. Tap again to be asked once more.';
+ return 'Couldn\u2019t translate: '+(e.message||'unknown error');
+}
+
+/* ---------- storage of the book file ---------- */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('vreader',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(k,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const r=db.transaction('files').objectStore('files').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+
+/* ---------- EPUB parsing ---------- */
+let B=null,chBlocks=[]; // {id,title,zip,spine:[{path,title}],toc:[{label,path,hash,depth}],imgs:Map}
+let cur=-1;
+function resolve(dir,href){
+ href=href.split('#')[0];
+ const parts=(href.startsWith('/')?href.slice(1):dir+href).split('/'),out=[];
+ for(const p of parts){if(p==='..')out.pop();else if(p&&p!=='.')out.push(p)}
+ try{return decodeURIComponent(out.join('/'))}catch{return out.join('/')}
+}
+const dirOf=p=>p.includes('/')?p.slice(0,p.lastIndexOf('/')+1):'';
+function parse(s,type){let d=new DOMParser().parseFromString(s,type);if(d.getElementsByTagName('parsererror').length)d=new DOMParser().parseFromString(s,'text/html');return d}
+const byTag=(d,t)=>[...d.getElementsByTagNameNS('*',t)];
+
+async function loadEpub(blob){
+ if(!window.JSZip)throw new Error('The EPUB library didn\u2019t load. Check your connection and reload.');
+ const zip=await JSZip.loadAsync(blob);
+ const txt=p=>{const f=zip.file(p);if(!f)throw new Error('This EPUB is missing '+p);return f.async('string')};
+ const cont=parse(await txt('META-INF/container.xml'),'application/xml');
+ const opfPath=byTag(cont,'rootfile')[0]?.getAttribute('full-path');
+ if(!opfPath)throw new Error('Not a valid EPUB (no package file).');
+ const base=dirOf(opfPath),opf=parse(await txt(opfPath),'application/xml');
+ const man=new Map();
+ for(const it of byTag(opf,'item'))man.set(it.getAttribute('id'),{path:resolve(base,it.getAttribute('href')),type:it.getAttribute('media-type')||'',props:it.getAttribute('properties')||''});
+ const spineEl=byTag(opf,'spine')[0];
+ const spine=byTag(opf,'itemref').map(r=>man.get(r.getAttribute('idref'))).filter(x=>x&&/html/.test(x.type)).map(x=>({path:x.path,title:''}));
+ const title=byTag(opf,'title')[0]?.textContent?.trim()||'Book',lang=byTag(opf,'language')[0]?.textContent?.trim()||'';
+ const id=(byTag(opf,'identifier')[0]?.textContent?.trim()||title)+'';
+ let toc=[];
+ const navItem=[...man.values()].find(x=>/\bnav\b/.test(x.props));
+ if(navItem){
+  try{
+   const d=parse(await txt(navItem.path),'application/xhtml+xml'),nd=dirOf(navItem.path);
+   const navs=byTag(d,'nav');const nav=navs.find(n=>(n.getAttribute('epub:type')||n.getAttributeNS('http://www.idpf.org/2007/ops','type')||'')==='toc')||navs[0];
+   const walk=(ol,depth)=>{for(const li of [...ol.children].filter(e=>e.localName==='li')){const a=[...li.children].find(e=>e.localName==='a'||e.localName==='span');if(a){const h=a.getAttribute('href')||'';toc.push({label:a.textContent.trim().replace(/\s+/g,' '),path:h?resolve(nd,h):'',hash:h.includes('#')?h.split('#')[1]:'',depth})}const sub=[...li.children].find(e=>e.localName==='ol'||e.localName==='ul');if(sub)walk(sub,depth+1)}};
+   const ol=nav&&[...nav.getElementsByTagNameNS('*','ol')][0];if(ol)walk(ol,0);
+  }catch{}
+ }
+ if(!toc.length){
+  const ncxId=spineEl?.getAttribute('toc'),ncx=ncxId&&man.get(ncxId);
+  if(ncx){try{const d=parse(await txt(ncx.path),'application/xml'),nd=dirOf(ncx.path);
+   const walk=(el,depth)=>{for(const np of [...el.children].filter(e=>e.localName==='navPoint')){const h=np.getElementsByTagNameNS('*','content')[0]?.getAttribute('src')||'';toc.push({label:np.getElementsByTagNameNS('*','text')[0]?.textContent.trim()||'',path:resolve(nd,h),hash:h.includes('#')?h.split('#')[1]:'',depth});walk(np,depth+1)}};
+   const nm=byTag(d,'navMap')[0];if(nm)walk(nm,0)}catch{}}
+ }
+ for(const s of spine){const t=toc.find(x=>x.path===s.path&&!x.hash)||toc.find(x=>x.path===s.path);if(t)s.title=t.label}
+ return {id,title,lang,zip,spine,toc,imgs:new Map()};
+}
+
+async function imgUrl(p){
+ if(B.imgs.has(p))return B.imgs.get(p);
+ const f=B.zip.file(p);if(!f)return '';
+ const ext=p.split('.').pop().toLowerCase(),mime={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml'}[ext]||'image/jpeg';
+ const u=URL.createObjectURL(new Blob([await f.async('arraybuffer')],{type:mime}));B.imgs.set(p,u);return u;
+}
+
+const OK=new Set('p h1 h2 h3 h4 h5 h6 div span img a em i strong b u sup sub small blockquote ol ul li section article figure figcaption table thead tbody tr td th hr cite q abbr aside header footer'.split(' '));
+const SKIP=new Set('script style head title link meta iframe object embed math form input button noscript audio video select textarea template'.split(' '));
+async function clean(node,dir,out){
+ for(const n of node.childNodes){
+  if(n.nodeType===3){out.append(n.data);continue}
+  if(n.nodeType!==1)continue;
+  const tag=n.localName.toLowerCase();
+  if(SKIP.has(tag))continue;
+  if(tag==='br'){out.append('\n',document.createElement('br'));continue}
+  if(tag==='svg'){const im=n.getElementsByTagNameNS('*','image')[0];if(im){const h=im.getAttribute('href')||im.getAttributeNS('http://www.w3.org/1999/xlink','href');if(h){const e=document.createElement('img');e.src=await imgUrl(resolve(dir,h));out.append(e)}}continue}
+  if(!OK.has(tag)){await clean(n,dir,out);continue}
+  const el=document.createElement(tag);
+  const cls=n.getAttribute('class');if(cls)el.className=cls.split(/\s+/).filter(c=>/^[\w-]+$/.test(c)).map(c=>'b-'+c).join(' ');
+  const id=n.getAttribute('id');if(id)el.id='x-'+id;
+  if(tag==='img'){const s=n.getAttribute('src');if(s)el.src=await imgUrl(resolve(dir,s));el.alt=n.getAttribute('alt')||'';el.loading='lazy'}
+  if(tag==='a'){const h=n.getAttribute('href');if(h){if(/^https:\/\//i.test(h)){el.href=h;el.target='_blank';el.rel='noopener'}else if(!/^[a-z]+:/i.test(h)){el.href='#';el.dataset.path=h.startsWith('#')?'':resolve(dir,h);el.dataset.hash=h.includes('#')?h.split('#')[1]:''}}}
+  out.append(el);await clean(n,dir,el);
+ }
+}
+
+/* ---------- reading ---------- */
+const book=$('#book');
+async function show(i,{hash='',frac=0}={}){
+ if(!B||i<0||i>=B.spine.length)return;
+ closeSheet();
+ const s=B.spine[i];
+ const src=await B.zip.file(s.path)?.async('string');
+ const d=parse(src||'','application/xhtml+xml');
+ const frag=document.createDocumentFragment();
+ await clean(d.body||d.documentElement,dirOf(s.path),frag);
+ book.replaceChildren(frag);
+ chBlocks=leafBlocks(book);
+ if(!s.title){const h=book.querySelector('h1,h2');s.title=h?h.textContent.trim():'Section '+(i+1)}
+ cur=i;
+ $('#where').textContent=s.title+'  ·  '+(i+1)+'/'+B.spine.length;
+ $('#b-prev').disabled=i===0;$('#b-next').disabled=i===B.spine.length-1;
+ requestAnimationFrame(()=>{
+  const t=hash&&document.getElementById('x-'+hash);
+  if(t)t.scrollIntoView();else scrollTo(0,frac*Math.max(0,document.documentElement.scrollHeight-innerHeight));
+  savePos();
+ });
+}
+function go(path,hash){const i=B.spine.findIndex(s=>s.path===path);if(i===cur&&hash){document.getElementById('x-'+hash)?.scrollIntoView();return}if(i>=0)show(i,{hash})}
+let posT=0;
+function savePos(){if(!B||cur<0)return;const h=document.documentElement.scrollHeight-innerHeight;store.set('vr:pos',{id:B.id,ch:cur,f:h>0?scrollY/h:0})}
+addEventListener('scroll',()=>{clearTimeout(posT);posT=setTimeout(savePos,250)},{passive:true});
+
+async function startBook(blob,fresh){
+ $('#err').textContent='';
+ try{
+  B=await loadEpub(blob);E=null;AL={};
+  {let saved=store.get('vr:lang:'+B.id,null);
+   if(!saved){let txt='';for(const sp of B.spine){if(txt.length>40000)break;txt+=' '+((await B.zip.file(sp.path)?.async('string'))||'').replace(/<[^>]+>/g,' ')}saved=detectLang(txt,B.lang)}
+   setLang(saved)}
+  try{const en=await idbGet('en');if(en&&en.pt===B.id)await loadEnglish(en.blob,false)}catch{}
+  if(fresh)idbPut('last',blob).catch(()=>{});
+  document.title=B.title;
+  $('#start').hidden=true;$('#reader').hidden=false;
+  const p=store.get('vr:pos',null);
+  if(p&&p.id===B.id&&p.ch<B.spine.length)await show(p.ch,{frac:p.f});
+  else{const first=B.spine.findIndex(s=>/cover/i.test(s.path))===0&&B.spine.length>1?1:0;await show(first)}
+ }catch(e){$('#err').textContent=e.message||'Couldn\u2019t open that file.';$('#start').hidden=false;$('#reader').hidden=true}
+}
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)startBook(f,true);e.target.value=''});
+$('#resume').addEventListener('click',async()=>{try{const b=await idbGet('last');if(b)startBook(b,false)}catch{}});
+idbGet('last').then(b=>{if(b){$('#resume').hidden=false;startBook(b,false)}}).catch(()=>{});
+
+const setFs=v=>{v=Math.min(28,Math.max(14,v));document.documentElement.style.setProperty('--fs',v+'px');store.set('vr:fs',v)};
+setFs(store.get('vr:fs',19));
+const fsNow=()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;
+$('#b-small').onclick=()=>setFs(fsNow()-1);$('#b-big').onclick=()=>setFs(fsNow()+1);
+$('#b-prev').onclick=()=>show(cur-1);$('#b-next').onclick=()=>show(cur+1);
+
+/* ---------- finding the word and sentence ---------- */
+const isW=c=>!!c&&/[\p{L}\p{M}\p{N}'\u2019\u200C-]/u.test(c);
+const BLOCK='p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption,blockquote,dd,dt';
+function caretAt(x,y){
+ if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);return c&&{node:c.offsetNode,off:c.offset}}
+ if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r&&{node:r.startContainer,off:r.startOffset}}
+}
+function offsetIn(block,node,off){const r=document.createRange();r.setStart(block,0);r.setEnd(node,off);return r.toString().length}
+function rangeFor(block,a,b){
+ const w=document.createTreeWalker(block,NodeFilter.SHOW_TEXT),r=document.createRange();let n,pos=0,started=false;
+ while(n=w.nextNode()){const L=n.data.length;
+  if(!started&&a<=pos+L){r.setStart(n,a-pos);started=true}
+  if(started&&b<=pos+L){r.setEnd(n,b-pos);return r}
+  pos+=L}
+ return started?r:null;
+}
+function splitSents(t){
+ const out=[],re=/[^.!?…\u061F\u06D4\u0964\u0965]*(?:[.!?…\u061F\u06D4\u0964\u0965]+["'\u201d\u2019»)\]]*|$)\s*/gu;let m;
+ while((m=re.exec(t))&&m[0].length){let a=m.index,b=a+m[0].length;while(a<b&&/\s/.test(t[a]))a++;while(b>a&&/\s/.test(t[b-1]))b--;if(b>a&&/[\p{L}\p{N}]/u.test(t.slice(a,b)))out.push([a,b])}
+ return out;
+}
+function sentenceAround(text,i){for(const [a,b] of splitSents(text))if(i>=a&&i<b)return [a,b];return [0,text.length]}
+const HL=!!(window.CSS&&CSS.highlights&&window.Highlight);
+function mark(name,r){if(!HL)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+
+book.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a&&a.dataset.path!==undefined){e.preventDefault();go(a.dataset.path||B.spine[cur].path,a.dataset.hash);return}
+ if(a)return;
+ const sel=getSelection();if(sel&&!sel.isCollapsed&&sel.toString().trim())return;
+ const c=caretAt(e.clientX,e.clientY);if(!c||c.node.nodeType!==3)return;
+ const block=c.node.parentElement.closest(BLOCK)||c.node.parentElement;
+ if(!book.contains(block))return;
+ const text=block.textContent;let i=offsetIn(block,c.node,c.off);
+ if(!isW(text[i])&&isW(text[i-1]))i--;
+ if(!isW(text[i]))return;
+ let s=i,t=i;while(s>0&&isW(text[s-1]))s--;while(t<text.length&&isW(text[t]))t++;
+ while(s<t&&/['\u2019-]/.test(text[s]))s++;while(t>s&&/['\u2019-]/.test(text[t-1]))t--;
+ if(s>=t)return;
+ const [a1,b1]=sentenceAround(text,s);
+ lookupWord(text.slice(s,t),text.slice(a1,b1),s-a1,rangeFor(block,s,t),rangeFor(block,a1,b1),e.clientY,{doc:cur,b1:chBlocks.indexOf(block),o1:s});
+});
+
+/* ---------- English translation: loading and sentence matching ---------- */
+let E=null,AL={};
+const LANGS={
+ pt:{n:'Portuguese',dict:1,stop:'de a o que e do da em um para é com não uma os no se na por mais as dos como mas foi ao ele das tem à seu sua ou ser quando muito há nos já está eu também só pelo pela até isso ela entre era depois sem mesmo aos ter seus quem nas me esse eles estão você tinha foram essa num nem suas meu às minha têm numa pelos elas havia seja qual será nós tenho lhe deles essas esses pelas este fosse dele tu te vocês vos lhes meus minhas teu tua teus tuas nosso nossa nossos nossas dela delas esta estes estas aquele aquela aqueles aquelas isto aquilo'},
+ es:{n:'Spanish',dict:1,stop:'de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o fue este ha sí porque esta son entre cuando muy sin sobre también me hasta hay donde quien desde todo nos durante todos uno les ni contra otros ese eso ante ellos e esto mí antes algunos qué unos yo otro otras otra él tanto esa estos mucho quienes nada muchos cual poco ella estar estas algunas algo nosotros'},
+ fr:{n:'French',dict:1,stop:'de la le et les des en un du une que est pour qui dans par plus pas au sur ne se ce il sont avec ou son mais elle nous comme on ses leur aux sa tout fait été ont cette entre lui y était ces je tu vous ils elles mon ma mes ton ta tes notre nos votre vos leurs même aussi bien très où sans peu'},
+ de:{n:'German',dict:1,stop:'der die und in den von zu das mit sich des auf für ist im dem nicht ein eine als auch es an werden aus er hat dass sie nach wird bei einer um am sind noch wie einem über einen so zum war haben nur oder aber vor zur bis mehr durch man sein wurde sei ich du wir ihr mich mir dich dir uns euch ihn ihm ihnen'},
+ it:{n:'Italian',dict:1,stop:'di e il la che in a per un del non è una le si con da i al lo come più ma ha della gli dei nel alla sono anche se o delle suo sua ci questo cui era mi tra io tu lui lei noi voi loro mio tuo nostro vostro questa quello quella'},
+ ru:{n:'Russian',dict:1,stop:'и в не на я что он с как а то все она так его но да ты к у же вы за бы по только ее мне было вот от меня еще нет о из ему теперь когда даже ну вдруг ли если уже или ни быть был него до вас нибудь опять уж вам ведь там потом себя ничего ей может они тут где есть надо ней для мы тебя их чем была сам чтоб без будто чего раз тоже себе под будет ж тогда кто этот того потому этого какой совсем ним здесь этом один почти мой тем чтобы нее'},
+ ar:{n:'Arabic',dict:1,rtl:1,font:'Noto Naskh Arabic',norm:w=>arNorm(w),cands:w=>{const n=arNorm(w),o=[n];for(const p of ['وال','فال','بال','كال','لل','ال','و','ف','ب','ل','ك'])if(n.startsWith(p)&&n.length-p.length>=2)o.push(n.slice(p.length));
+  for(const x of [...o]){if(/^س[يتنا]/.test(x)&&x.length>3)o.push(x.slice(1));for(const sf of ['هما','هم','هن','ها','كم','نا','ه','ك','ي']){if(x.endsWith(sf)&&x.length-sf.length>=3){const y=x.slice(0,-sf.length);o.push(y);if(y.endsWith('ت'))o.push(y.slice(0,-1)+'ة')}}}
+  return o},
+  stop:'في من على إلى عن أن إن كان ما لا هذا هذه التي الذي ذلك مع قد ثم كل بين حتى لم لن هو هي هم نحن أنا أو بعد قبل عند منذ كانت وقد وكان التي الذين'},
+ fa:{n:'Persian',rtl:1,font:'Noto Naskh Arabic'},
+ ur:{n:'Urdu',rtl:1,font:'Noto Nastaliq Urdu'},
+ hi:{n:'Hindi',font:'Noto Serif Devanagari'}
+};
+function arNorm(w){return w.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A')}
+let LANG='pt',STOP=new Set();
+const wnorm=w=>LANGS[LANG]?.norm?LANGS[LANG].norm(w):w.toLowerCase();
+const fontsOn=new Set();
+const LN=()=>LANGS[LANG]||{n:'the original language'};
+function setLang(code){
+ LANG=LANGS[code]?code:'pt';const L=LANGS[LANG];
+ STOP=new Set((L.stop||'').split(' ').map(wnorm));AL={};gcache.clear();DP=null;
+ const bk=$('#book');bk.lang=LANG;$('#s-src').lang=LANG;bk.dir=L.rtl?'rtl':'ltr';
+ if(L.font&&!fontsOn.has(L.font)){fontsOn.add(L.font);const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+L.font.replace(/ /g,'+')+':wght@400;600&display=swap';document.head.append(k)}
+ checkDev();
+}
+function detectLang(text,meta){
+ const cnt=re=>(text.match(re)||[]).length,letters=cnt(/\p{L}/gu)||1;
+ if(cnt(/[\u0900-\u097F]/g)/letters>0.3)return 'hi';
+ if(cnt(/[\u0600-\u06FF]/g)/letters>0.3){if(cnt(/[\u06D2\u06BA\u0679\u0688\u0691\u06D4\u06C1]/g)>20)return 'ur';if(cnt(/[\u067E\u0686\u0698\u06AF\u06CC\u06A9]/g)>cnt(/[\u064A\u0643\u0629]/g))return 'fa';return 'ar'}
+ const toks=(text.toLowerCase().match(/\p{L}+/gu)||[]).slice(0,6000);let best='',bs=0;
+ for(const [c,l] of Object.entries(LANGS)){if(!l.stop)continue;const top=new Set(l.stop.split(' ').slice(0,30));let h=0;for(const t of toks)if(top.has(t))h++;if(h>bs){bs=h;best=c}}
+ if(toks.length>200&&bs/toks.length>0.12)return best;
+ const m=(meta||'').toLowerCase().split('-')[0];if(LANGS[m])return m;
+ return best||'pt';
+}
+const ESTOP=new Set('to the a an of one one\u2019s one\'s oneself something someone somebody be or and in on for with by as at from that this it its is are was were out up into used etc which who whom any some not no his her their them they he she you we us our your being have has had do does very more most such than then there so also other another way thing kind sort form manner'.split(' '));
+const strip=w=>w.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-0x6F0).replace(/[\u0966-\u096F]/g,c=>c.charCodeAt(0)-0x966);
+function stem(w){
+ w=strip(w).replace(/['\u2019]s$/,'');const L=w.length;
+ if(L>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';
+ if(L>5&&w.endsWith('ing'))return w.slice(0,-3);
+ if(L>4&&w.endsWith('ed'))return w.slice(0,-2);
+ if(L>4&&w.endsWith('ly'))return w.slice(0,-2);
+ if(L>3&&/(sh|ch|x|ss|z)es$/.test(w))return w.slice(0,-2);
+ if(L>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);
+ return w;
+}
+const enToks=s=>s.match(/[\p{L}\p{M}\p{N}'\u2019\u200C-]+/gu)||[];
+function senseStems(gloss){const out=[];for(const t of enToks(gloss.replace(/\([^)]*\)/g,' '))){const x=t.toLowerCase();if(x.length>1&&!ESTOP.has(x))out.push(stem(x))}return out}
+const gcache=new Map();
+function glossStems(D,w){
+ const k=w.toLowerCase();if(gcache.has(k))return gcache.get(k);
+ const out=new Set();for(const h of heads(D,w).slice(0,2))for(const x of D.d[h].split(' '))out.add(stem(x));
+ gcache.set(k,out);return out;
+}
+const BL=BLOCK.split(',');
+const isBL=e=>BL.includes(e.localName.toLowerCase());
+function leafBlocks(root){
+ return [...root.getElementsByTagName('*')].filter(e=>{
+  if(!isBL(e))return false;
+  for(const c of e.getElementsByTagName('*'))if(isBL(c))return false;
+  for(let p=e.parentNode;p&&p.nodeType===1;p=p.parentNode)if(SKIP.has(p.localName.toLowerCase()))return false;
+  return true;
+ });
+}
+function btext(el){let t='';const w=n=>{for(const c of n.childNodes){if(c.nodeType===3)t+=c.data;else if(c.nodeType===1){const g=c.localName.toLowerCase();if(g==='br')t+='\n';else if(g!=='svg'&&!SKIP.has(g))w(c)}}};w(el);return t}
+async function docSeg(bk,i){
+ bk.ds=bk.ds||[];if(bk.ds[i])return bk.ds[i];
+ const src=await bk.zip.file(bk.spine[i].path)?.async('string')||'';
+ const d=parse(src,'application/xhtml+xml'),root=d.body||d.documentElement;
+ const S=[],names=new Set();let len=0;
+ leafBlocks(root).forEach((el,bi)=>{const t=btext(el);for(const [a,b] of splitSents(t)){const tx=t.slice(a,b);S.push({b:bi,a,e:b,t:tx});len+=tx.length;
+  (tx.match(/[\p{L}\p{N}]+/gu)||[]).forEach((w,k)=>{const sw=strip(w);if((k>0&&/^\p{Lu}/u.test(w)&&w.length>2)||/^\d{3,}$/.test(sw))names.add(sw)})}});
+ return bk.ds[i]={S,names,len};
+}
+async function alignDocs(){
+ if(AL.docs)return AL.docs;
+ const P=[],Q=[];
+ for(let i=0;i<B.spine.length;i++)P.push(await docSeg(B,i));
+ for(let j=0;j<E.spine.length;j++)Q.push(await docSeg(E,j));
+ const tp=P.reduce((s,x)=>s+x.len,0)||1,tq=Q.reduce((s,x)=>s+x.len,0)||1,c=tq/tp,n=P.length,m=Q.length;
+ const dp=[...Array(n+1)].map(()=>new Array(m+1).fill(Infinity)),bp=[...Array(n+1)].map(()=>new Array(m+1).fill(null));dp[0][0]=0;
+ const uni=a=>{const s=new Set();a.forEach(x=>x.names.forEach(v=>s.add(v)));return s};
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){if(!i&&!j)continue;
+  for(const [a,b] of [[1,1],[1,0],[0,1],[2,1],[1,2],[3,1],[1,3]]){
+   if(i<a||j<b||dp[i-a][j-b]===Infinity)continue;let cost;
+   if(!a)cost=0.3+30*Q[j-1].len/tq;else if(!b)cost=0.3+30*P[i-1].len/tp;
+   else{const ps=P.slice(i-a,i),qs=Q.slice(j-b,j),lp=ps.reduce((s,x)=>s+x.len,0),lq=qs.reduce((s,x)=>s+x.len,0),A=uni(ps),Bn=uni(qs);
+    let inter=0;A.forEach(v=>{if(Bn.has(v))inter++});const sim=A.size&&Bn.size?inter/Math.min(A.size,Bn.size):0.5;
+    cost=Math.abs(Math.log((lq+400)/(c*lp+400)))*3+3*(1-sim)+(a+b-2)*0.6}
+   if(dp[i-a][j-b]+cost<dp[i][j]){dp[i][j]=dp[i-a][j-b]+cost;bp[i][j]=[a,b]}
+  }}
+ const groups=[];for(let i=n,j=m;i||j;){const [a,b]=bp[i][j];groups.unshift({p:[...Array(a)].map((_,k)=>i-a+k),e:[...Array(b)].map((_,k)=>j-b+k)});i-=a;j-=b}
+ return AL.docs=groups.filter(g=>g.p.length);
+}
+async function alignGroup(g){
+ if(g.res)return g.res;
+ const D=await loadDict(),P=[],Q=[];g.pOff={};
+ for(const i of g.p){g.pOff[i]=P.length;P.push(...(await docSeg(B,i)).S.map(x=>({...x,k:i+':'+x.b})))}
+ for(const j of g.e)Q.push(...(await docSeg(E,j)).S.map(x=>({...x,k:j+':'+x.b})));
+ const n=P.length,m=Q.length;
+ if(!n||!m)return g.res={P,Q,beads:[],pmap:new Int32Array(n).fill(-1)};
+ const pf=P.map(s=>({len:s.t.length,cw:enToks(s.t).filter(w=>!STOP.has(wnorm(w))).map(w=>({p:strip(w),g:D?glossStems(D,w):new Set()}))}));
+ const qf=Q.map(s=>{const set=new Set();for(const w of enToks(s.t)){set.add(strip(w));set.add(stem(w))}return {len:s.t.length,set}});
+ const tp=pf.reduce((s,x)=>s+x.len,0)||1,tq=qf.reduce((s,x)=>s+x.len,0)||1,c=tq/tp;
+ const memo=new Map();
+ const M=(x,y)=>{const k=x*m+y;let v=memo.get(k);if(v!==undefined)return v;v=0;const st=qf[y].set;
+  for(const w of pf[x].cw){if(st.has(w.p)){v++;continue}for(const s of w.g)if(st.has(s)){v++;break}}memo.set(k,v);return v};
+ const PEN={11:0,21:.9,12:.9,22:1.8,31:1.8,13:1.8};
+ const cost=(i,j,a,b)=>{
+  if(!a)return 2.2+Math.min(2,qf[j-1].len/250);
+  if(!b)return 2.2+Math.min(2,pf[i-1].len/250);
+  let lp=0,lq=0,cw=0,hit=0;
+  for(let x=i-a;x<i;x++){lp+=pf[x].len;cw+=pf[x].cw.length;for(let y=j-b;y<j;y++)hit+=M(x,y)}
+  for(let y=j-b;y<j;y++)lq+=qf[y].len;
+  let cross=0;for(let x=i-a+1;x<i;x++)if(P[x].k!==P[x-1].k)cross++;for(let y=j-b+1;y<j;y++)if(Q[y].k!==Q[y-1].k)cross++;
+  const sim=cw?Math.min(1,hit/cw):0.4;
+  return Math.abs(Math.log((lq+25)/(c*lp+25)))*3+3.5*(1-sim)+PEN[a*10+b]+cross*1.5;
+ };
+ const W=Math.max(60,Math.ceil(0.12*Math.max(n,m))),lo=new Int32Array(n+1),hi=new Int32Array(n+1),dp=[],bp=[];
+ for(let i=0;i<=n;i++){const cj=Math.round(i*m/n);lo[i]=Math.max(0,cj-W);hi[i]=Math.min(m,cj+W);dp.push(new Float64Array(hi[i]-lo[i]+1).fill(Infinity));bp.push(new Uint8Array(hi[i]-lo[i]+1))}
+ const get=(i,j)=>j<lo[i]||j>hi[i]?Infinity:dp[i][j-lo[i]];
+ const BD=[[1,1],[1,0],[0,1],[2,1],[1,2],[3,1],[1,3]];
+ dp[0][0]=0;
+ for(let i=0;i<=n;i++)for(let j=lo[i];j<=hi[i];j++){if(!i&&!j)continue;let best=Infinity,bb=0;
+  for(let k=0;k<BD.length;k++){const [a,b]=BD[k];if(i<a||j<b)continue;const pv=get(i-a,j-b);if(pv===Infinity)continue;const v=pv+cost(i,j,a,b);if(v<best){best=v;bb=k}}
+  dp[i][j-lo[i]]=best;bp[i][j-lo[i]]=bb}
+ const beads=[],pmap=new Int32Array(n).fill(-1);
+ for(let i=n,j=m;i||j;){const [a,b]=BD[bp[i][j-lo[i]]];
+  let cw=0,hit=0;for(let x=i-a;x<i;x++){cw+=pf[x].cw.length;for(let y=j-b;y<j;y++)hit+=M(x,y)}
+  beads.unshift({p:[...Array(a)].map((_,k)=>i-a+k),q:[...Array(b)].map((_,k)=>j-b+k),sim:a&&b?(cw?Math.min(1,hit/cw):0.4):0});i-=a;j-=b}
+ beads.forEach((bd,k)=>bd.p.forEach(x=>pmap[x]=k));
+ return g.res={P,Q,beads,pmap};
+}
+// loc: {doc,b1,o1,b2,o2}
+async function enFor(loc){
+ if(!E||!loc||loc.b1<0)return null;
+ const g=(await alignDocs()).find(x=>x.p.includes(loc.doc));
+ if(!g||!g.e.length)return {none:true};
+ const r=await alignGroup(g),seg=(await docSeg(B,loc.doc)).S;
+ const find=(b,o)=>{let k=seg.findIndex(s=>s.b===b&&o>=s.a&&o<=s.e);if(k<0)k=seg.findIndex(s=>s.b===b);return k};
+ const k1=find(loc.b1,loc.o1),k2=loc.b2==null?k1:find(loc.b2,loc.o2);
+ if(k1<0)return null;
+ const qs=new Set();let sim=1,any=false;
+ for(let k=k1;k<=Math.max(k1,k2);k++){const bi=r.pmap[g.pOff[loc.doc]+k];if(bi<0)continue;const bd=r.beads[bi];bd.q.forEach(y=>qs.add(y));sim=Math.min(sim,bd.sim);any=true}
+ if(!any||!qs.size)return {none:true};
+ return {text:[...qs].sort((a,b)=>a-b).map(y=>r.Q[y].t).join(' '),sim};
+}
+function showEn(res,stems){
+ const box=$('#en');box.replaceChildren();
+ if(!res){box.hidden=true;return []}
+ box.hidden=false;
+ const lab=document.createElement('div');lab.className='lab';box.append(lab);
+ if(res.none){lab.textContent='Translation';const p=document.createElement('p');p.className='wait';p.textContent='No matching passage found in the English edition.';box.append(p);return []}
+ lab.textContent='Translation'+(res.sim<0.12?' \u00b7 match uncertain':'');
+ const p=document.createElement('p'),hits=[];
+ for(const part of res.text.split(/([\p{L}\p{N}'\u2019-]+)/u)){
+  if(stems&&part&&/[\p{L}\p{N}]/u.test(part)&&(stems.has(stem(part))||stems.has(strip(part)))){const mk=document.createElement('mark');mk.textContent=part;p.append(mk);if(!hits.some(h=>h.toLowerCase()===part.toLowerCase()))hits.push(part)}
+  else p.append(part);
+ }
+ box.append(p);return hits;
+}
+async function loadEnglish(blob,fresh){
+ try{const e=await loadEpub(blob);e.ds=[];E=e;AL={};if(fresh)idbPut('en',{pt:B.id,blob}).catch(()=>{});return true}
+ catch(err){E=null;return err.message||'Couldn\u2019t open that file.'}
+}
+
+/* ---------- dictionary ---------- */
+let DP=null;
+function loadDict(){
+ if(!LANGS[LANG]?.dict)return Promise.resolve(null);
+ if(!DP){const code=LANG;DP=fetch('data/'+code+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(o=>{
+  const f=new Map();for(const [lem,forms] of Object.entries(o.g))for(const x of forms.split(' ')){const v=f.get(x);f.set(x,v===undefined?lem:Array.isArray(v)?[...v,lem]:[v,lem])}
+  return {d:o.d,f}}).catch(()=>{DP=null;return null})}
+ return DP;
+}
+function heads(D,w){
+ const out=[],seen=new Set();
+ const add=(x,depth)=>{if(!x||seen.has(x)||depth>3)return;seen.add(x);if(D.d[x])out.push(x);const v=D.f.get(x);if(v)(Array.isArray(v)?v:[v]).forEach(y=>add(y,depth+1))};
+ const lw=w.toLowerCase();
+ if(LANGS[LANG]?.cands)LANGS[LANG].cands(w).forEach(x=>add(x,0));else{add(w,0);add(lw,0)}
+ if(!out.length&&lw.includes('-'))add(lw.split('-')[0],0);
+ return out.slice(0,3);
+}
+/* ---------- history ---------- */
+const H={get:()=>store.get('vr:hist',[]),set:v=>store.set('vr:hist',v.slice(0,3000))};
+{const old=store.get('vr:words',null);if(old&&old.length){const L=H.get();for(const w of old.reverse())if(!L.some(x=>x.t==='w'&&x.word.toLowerCase()===w.word.toLowerCase()))L.unshift({t:'w',k:'w|'+w.word.toLowerCase(),word:w.word,head:w.lemma||'',gloss:w.meaning||'',sent:w.sent||'',at:w.at||Date.now(),n:1});H.set(L)}try{localStorage.removeItem('vr:words')}catch{}}
+function logH(item){
+ const L=H.get(),k=item.t+'|'+(item.t==='w'?item.word.toLowerCase():item.text);
+ const i=L.findIndex(x=>x.k===k),old=i>=0?L.splice(i,1)[0]:{};
+ const clean=Object.fromEntries(Object.entries(item).filter(([,v])=>v!==undefined&&v!==''));
+ L.unshift({...old,...clean,k,at:Date.now(),n:(old.n||0)+1});H.set(L);
+}
+
+/* ---------- the translation sheet ---------- */
+const sheet=$('#sheet');let tok=0,ctx=null;
+function closeSheet(){sheet.hidden=true;mark('w');mark('s');tok++;ctx=null}
+$('#sx').onclick=closeSheet;
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#panel').hidden)$('#panel').hidden=true;else closeSheet()}});
+function openSheet(y){
+ sheet.hidden=false;sheet.scrollTop=0;
+ requestAnimationFrame(()=>{const top=innerHeight-sheet.offsetHeight;if(y!=null&&y>top-40)scrollBy({top:y-top+80,behavior:'smooth'})});
+}
+let devOK=false,devT=null;
+function checkDev(){devOK=false;devT=null;if('Translator' in self)Translator.availability({sourceLanguage:LANG,targetLanguage:'en'}).then(a=>{devOK=a&&a!=='unavailable'}).catch(()=>{})}
+function setSent(text,off,len){
+ const src=$('#s-src');
+ if(off>=0)src.replaceChildren(text.slice(0,off),Object.assign(document.createElement('b'),{textContent:text.slice(off,off+len)}),text.slice(off+len));
+ else src.textContent=text;
+ src.dir=LANGS[LANG]?.rtl?'rtl':'ltr';
+ $('#s-gt').href='https://translate.google.com/?sl='+LANG+'&tl=en&op=translate&text='+encodeURIComponent(text);
+ $('#s-dev').hidden=!devOK;$('#s-out').replaceChildren();
+ const h=H.get().find(x=>x.t==='s'&&x.text===text);if(h?.tr)renderOut(h.tr);
+}
+function renderOut(text){
+ const out=$('#s-out');out.replaceChildren();
+ for(const line of text.split('\n')){if(!line.trim())continue;const isN=/^\s*note:/i.test(line);const el=document.createElement('span');el.className=isN?'n':'';el.textContent=line.trim()+(isN?'':'\n');out.append(el)}
+}
+
+function setWk(w){const a=$('#wk');if(!w){a.parentElement.hidden=true;return}a.parentElement.hidden=false;a.href='https://en.wiktionary.org/wiki/'+encodeURIComponent(w.toLowerCase())+'#'+encodeURIComponent(LN().n);a.textContent='Look up \u201c'+w+'\u201d on Wiktionary \u2197'}
+async function lookupWord(word,sent,off,wr,sr,y,loc,saved){
+ const my=++tok;ctx={word,sent};
+ mark('w');mark('s',sr);
+ $('#w-pos').textContent='Sentence';
+ setSent(sent,off,word.length);setWk(word);
+ openSheet(y);
+ await showEnFor(my,loc,saved,sent);
+}
+async function openText(text,{y=null,range=null,tr='',loc=null,en0=''}={}){
+ const my=++tok;ctx={word:text,sent:text};
+ mark('w',range);mark('s');
+ $('#w-pos').textContent='Selection';
+ setSent(text,-1,0);if(tr&&!$('#s-out').textContent)renderOut(tr);
+ setWk(/\s/.test(text)?'':text);
+ openSheet(y);
+ await showEnFor(my,loc,{en:en0},text);
+}
+async function showEnFor(my,loc,saved,text){
+ let en=null;
+ if(E&&loc){$('#en').hidden=false;$('#en').innerHTML='<div class="lab">Translation</div><p class="wait">Matching with the English edition\u2026</p>';try{en=await enFor(loc)}catch{}if(my!==tok)return}
+ else if(saved&&saved.en)en={text:saved.en,sim:1};
+ showEn(en,null);
+ logH({t:'s',text,en:en&&en.text?en.text:undefined});
+ if((!en||en.none)&&devOK&&!$('#s-out').textContent)devTranslate(true);
+}
+
+$('#s-gt').addEventListener('click',()=>{if(ctx)logH({t:'s',text:ctx.sent})});
+$('#s-dev').onclick=()=>devTranslate(false);
+async function devTranslate(auto){
+ if(!ctx)return;const text=ctx.sent,my=tok,out=$('#s-out');
+ out.innerHTML='<span class="wait">Translating…</span>';
+ try{if(!devT)devT=await Translator.create({sourceLanguage:LANG,targetLanguage:'en'});const r=await devT.translate(text);if(my===tok)renderOut(r);logH({t:'s',text,tr:r})}
+ catch{if(auto){if(my===tok)out.replaceChildren();return}devOK=false;$('#s-dev').hidden=true;if(my===tok)out.textContent='On-device translation isn\u2019t available in this browser. Use Google Translate or Claude.'}
+}
+$('#s-cl')&&($('#s-cl').onclick=async()=>{
+ if(!ctx)return;const text=ctx.sent,my=tok,out=$('#s-out');
+ const k=ck('s',text,'');let r=cget(k);
+ if(!r){
+  out.innerHTML='<span class="wait">Translating…</span>';
+  const sample=await getSample();if(my!==tok)return;
+  if(!sample){out.textContent=errText(null);return}
+  try{
+   const res=await sample(`Translate this ${LN().n} passage from a book into natural, faithful English. Output only the translation. If it contains an idiom, slang, a pun or a cultural reference an English reader would miss, add up to two lines after the translation, each starting "Note:".
+
+Passage:
+"""${text}"""`,{modelTier:'default',onText:({text:t})=>{if(my===tok&&t)out.textContent=t}});
+   r=res.text;cset(k,r);
+  }catch(e){if(my===tok)out.textContent=errText(e);return}
+ }
+ if(my===tok)renderOut(r);logH({t:'s',text,tr:r});
+});
+
+/* phrase selection */
+const selbtn=$('#selbtn');let selText='',selR=null,selT=0;
+document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(()=>{
+ const s=getSelection();const t=s&&!s.isCollapsed?s.toString().replace(/\s+/g,' ').trim():'';
+ if(t&&book.contains(s.anchorNode)&&t.length>1){selText=t;selR=s.getRangeAt(0).cloneRange();selbtn.textContent='Translate selection';selbtn.hidden=false}
+ else selbtn.hidden=true;
+},200)});
+selbtn.addEventListener('pointerdown',e=>e.preventDefault());
+selbtn.onclick=()=>{
+ if(!selText)return;selbtn.hidden=true;getSelection()?.removeAllRanges();
+ if(!/\s/.test(selText)){const blk=selR.startContainer.parentElement?.closest(BLOCK);const tx=blk?blk.textContent:selText;const o=blk?offsetIn(blk,selR.startContainer,selR.startOffset):0;const [a1,b1]=blk?sentenceAround(tx,o):[0,selText.length];lookupWord(selText,tx.slice(a1,b1)||selText,Math.max(0,o-a1),selR,blk?rangeFor(blk,a1,b1):null,null,blk?{doc:cur,b1:chBlocks.indexOf(blk),o1:o}:null);return}
+ const bl=n=>(n.nodeType===1?n:n.parentElement)?.closest(BLOCK);const sb=bl(selR.startContainer),eb=bl(selR.endContainer);
+ const loc=sb&&eb?{doc:cur,b1:chBlocks.indexOf(sb),o1:offsetIn(sb,selR.startContainer,selR.startOffset),b2:chBlocks.indexOf(eb),o2:offsetIn(eb,selR.endContainer,selR.endOffset)}:null;
+ openText(selText,{range:selR,loc});
+};
+
+/* ---------- panels ---------- */
+const panel=$('#panel');
+$('#px').onclick=()=>panel.hidden=true;
+panel.addEventListener('click',e=>{if(e.target===panel)panel.hidden=true});
+function btn(txt,fn,cls){const b=document.createElement('button');b.textContent=txt;if(cls)b.className=cls;b.onclick=fn;return b}
+$('#b-toc').onclick=()=>{
+ $('#ptitle').textContent='Contents';
+ const pa=$('#pacts');pa.replaceChildren();
+ const lab=document.createElement('label');lab.className='btn';lab.textContent='Open another book';
+ const inp=document.createElement('input');inp.type='file';inp.accept='.epub,application/epub+zip';inp.onchange=()=>{const f=inp.files[0];if(f){panel.hidden=true;startBook(f,true)}};lab.append(inp);pa.append(lab);
+ const ls=document.createElement('label');ls.className='lpick';ls.textContent='Book language ';
+ const sel=document.createElement('select');sel.id='lang';
+ for(const [c,l] of Object.entries(LANGS).sort((a,b)=>a[1].n.localeCompare(b[1].n))){const o=document.createElement('option');o.value=c;o.textContent=l.n;sel.append(o)}
+ sel.value=LANG;sel.onchange=()=>{setLang(sel.value);store.set('vr:lang:'+B.id,LANG);st.textContent=enText()};
+ ls.append(sel);pa.append(ls);
+ const st=document.createElement('div');st.className='enstat';
+ const enText=()=>E?'English edition: '+E.title+'.'+(LANGS[LANG].dict?' Sentence matching uses Wiktionary data (CC BY-SA 4.0).':' There’s no matching dictionary for '+LN().n+', so sentence matching relies on lengths, names and numbers and may be less exact.'):'Add the English edition of this book to see the published translation of each sentence you tap.';
+ const lab2=document.createElement('label');lab2.className='btn';lab2.textContent=E?'Replace English edition':'Load English edition';
+ const inp2=document.createElement('input');inp2.type='file';inp2.accept='.epub,application/epub+zip';
+ inp2.onchange=async()=>{const f=inp2.files[0];if(!f)return;st.textContent='Opening…';const ok=await loadEnglish(f,true);st.textContent=ok===true?'English edition loaded: '+E.title+'. Tap any sentence to see it.':ok;if(ok===true)loadDict();lab2.firstChild.textContent='Replace English edition';rm.hidden=!E};
+ lab2.append(inp2);
+ const rm=btn('Remove English',()=>{E=null;AL={};idbPut('en',null).catch(()=>{});st.textContent='English edition removed.';rm.hidden=true;lab2.firstChild.textContent='Load English edition'});rm.hidden=!E;
+ st.textContent=enText();
+ pa.append(lab2,rm,st);
+ const list=$('#plist');list.replaceChildren();
+ const items=B.toc.length?B.toc:B.spine.map(s=>({label:s.title||s.path,path:s.path,hash:'',depth:0}));
+ for(const it of items){if(!it.path)continue;const a=document.createElement('a');a.href='#';a.textContent=it.label;if(it.depth)a.className='sub';if(it.path===B.spine[cur]?.path&&!it.hash)a.classList.add('cur');
+  a.onclick=e=>{e.preventDefault();panel.hidden=true;go(it.path,it.hash)};list.append(a)}
+ panel.hidden=false;list.querySelector('.cur')?.scrollIntoView({block:'center'});
+};
+let hf='all',clearArmed=false;
+function histText(L){return L.map(x=>x.t==='w'?x.word+(x.head&&x.head!==x.word.toLowerCase()?' ('+x.head+')':'')+' \u2014 '+(x.enw?x.enw+'; ':'')+(x.gloss||'')+(x.sent?'\n   '+x.sent:'')+(x.en?'\n   \u2192 '+x.en:''):x.text+((x.tr||x.en)?'\n   \u2192 '+(x.tr||x.en).replace(/\n+/g,' '):'')).join('\n')}
+function renderHist(){
+ const all=H.get(),L=all.filter(x=>hf==='all'||x.t===hf),pa=$('#pacts');
+ pa.replaceChildren(
+  btn('Copy',async e=>{try{await navigator.clipboard.writeText(histText(L));e.target.textContent='Copied'}catch{e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy',1500)}),
+  btn(clearArmed?'Tap again to clear':'Clear',()=>{if(clearArmed){H.set(all.filter(x=>!(hf==='all'||x.t===hf)));clearArmed=false}else{clearArmed=true;setTimeout(()=>{clearArmed=false;if(!panel.hidden&&$('#ptitle').textContent==='History')renderHist()},3000)}renderHist()}));
+ const list=$('#plist');list.replaceChildren();
+ if(!L.length){const p=document.createElement('p');p.className='empty';p.textContent='Nothing yet. Every sentence you tap appears here automatically, with its English.';list.append(p);return}
+ for(const x of L){
+  const d=document.createElement('div');d.className='wd';const t=document.createElement('div');
+  if(x.t==='w'){
+   const b=document.createElement('span');b.className='w';b.textContent=x.word;t.append(b);
+   if(x.head&&x.head!==x.word.toLowerCase())t.append(' \u2192 '+x.head);
+   const m=document.createElement('span');m.className='m';m.textContent=x.enw?'\u201c'+x.enw+'\u201d in the translation'+(x.gloss&&!x.gloss.toLowerCase().includes(x.enw.split(', ')[0].toLowerCase())?' \u00b7 dictionary: '+x.gloss:''):(x.gloss||'');t.append(m);
+   if(x.sent){const s=document.createElement('span');s.className='s';s.dir='auto';s.textContent=x.sent;t.append(s)}
+   if(x.en){const s=document.createElement('span');s.className='s';s.textContent='→ '+x.en;t.append(s)}
+   d.onclick=()=>{panel.hidden=true;const o=Math.max(0,(x.sent||'').indexOf(x.word));lookupWord(x.word,x.sent||x.word,x.sent?o:0,null,null,null,null,{en:x.en})};
+  }else{
+   const s=document.createElement('span');s.className='s';s.dir='auto';s.style.color='var(--ink)';s.textContent=x.text;t.append(s);
+   const m=document.createElement('span');m.className='m';m.textContent=x.tr||x.en||'(opened in Google Translate)';t.append(m);
+   d.onclick=()=>{panel.hidden=true;openText(x.text,{tr:x.tr||'',en0:x.en||''})};
+  }
+  const rm=btn('Remove',e=>{e.stopPropagation();H.set(H.get().filter(y=>y.k!==x.k));renderHist()});
+  d.append(t,rm);list.append(d);
+ }
+}
+$('#b-words').onclick=()=>{$('#ptitle').textContent='History';clearArmed=false;renderHist();panel.hidden=false};
+}
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
