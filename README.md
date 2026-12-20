@@ -11,4 +11,4 @@ It's a static web app: host this folder on any static host (GitHub Pages, Netlif
 - JSZip (MIT or GPLv3), see `jszip-LICENSE.md`.
 
 ## Use it
-Open https://chillipalmer.github.io/paralelo/ in Chrome and choose **Install app** (or **Add to home screen**).
+Open https://chillipalmer.github.io/Paralelo/ in Chrome and choose **Install app** (or **Add to home screen**).
